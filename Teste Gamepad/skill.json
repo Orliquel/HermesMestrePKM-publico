@@ -1,0 +1,116 @@
+{
+  "name": "xbox-virtual-controller",
+  "version": "1.0.0",
+  "author": "Orliquel",
+  "description": "Cria controle Xbox 360 virtual via ViGEmBus/vgamepad, mapeamento em tempo real e comando via socket.",
+  "files": {
+    "controller": "Teste Gamepad/xbox_virtual_controller.py",
+    "existing_script": "Teste Gamepad/Novo(a) Arquivo Fonte Python.py"
+  },
+  "quick_start": [
+    "Na raiz do repositório: python -m venv .venv",
+    ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+    ".\\.venv\\Scripts\\python.exe \"Teste Gamepad/xbox_virtual_controller.py\" serve",
+    "Em outro terminal: .\\.venv\\Scripts\\python.exe \"Teste Gamepad/xbox_virtual_controller.py\" status"
+  ],
+  "commands": {
+    "serve": {
+      "description": "Mantém o processo servidor aberto em 127.0.0.1:18080. A execução em segundo plano é responsabilidade de quem o inicia.",
+      "options": [
+        "--host",
+        "--port",
+        "--bridge-on-serve"
+      ]
+    },
+    "tap": {
+      "description": "Pressiona e solta um botão (padrão 0.12s).",
+      "required": [
+        "--target"
+      ],
+      "optional": [
+        "--duration"
+      ]
+    },
+    "press": {
+      "description": "Pressiona botão (fica pressionado até release).",
+      "required": [
+        "--target"
+      ]
+    },
+    "release": {
+      "description": "Solta botão.",
+      "required": [
+        "--target"
+      ]
+    },
+    "dpad": {
+      "description": "Direciona D-pad (up/down/left/right ou none).",
+      "required": [
+        "--direction"
+      ]
+    },
+    "trigger": {
+      "description": "Ajusta LT/RT (0-255).",
+      "required": [
+        "--side",
+        "--value"
+      ]
+    },
+    "axis": {
+      "description": "Ajusta analógico left/right (-32768..32767).",
+      "required": [
+        "--stick",
+        "--x",
+        "--y"
+      ]
+    },
+    "map": {
+      "description": "Mapeia tecla física para ação do controle.",
+      "required": [
+        "--from",
+        "--to"
+      ]
+    },
+    "unmap": {
+      "description": "Remove mapeamento.",
+      "required": [
+        "--from"
+      ]
+    },
+    "bridge": {
+      "description": "Ativa/desativa bridge (teclado -> controle).",
+      "required": [
+        "--enabled"
+      ]
+    },
+    "reset": {
+      "description": "Reseta controle."
+    },
+    "stop": {
+      "description": "Para controle e limpa recursos."
+    }
+  },
+  "default_mapping": {
+    "j": "a",
+    "k": "b",
+    "u": "x",
+    "i": "y",
+    "w": "up",
+    "s": "down",
+    "a": "left",
+    "d": "right",
+    "q": "lb",
+    "e": "rb",
+    "1": "lt",
+    "2": "rt",
+    "enter": "start",
+    "backspace": "select"
+  },
+  "notes": [
+    "Comandos do Hermes chegam via socket local e são executados pelo vgamepad.",
+    "A ponte de teclado é opcional: serve --bridge-on-serve ou bridge --enabled true.",
+    "O mapeamento padrão de direcionais é WASD; as setas não são adicionadas automaticamente.",
+    "O bridge atual repassa botões e D-pad. Para gatilhos e analógicos, use os comandos trigger e axis.",
+    "O controle não interpreta a tela nem decide ações do jogo."
+  ]
+}

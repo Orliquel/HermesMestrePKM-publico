@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-09-12T14:16:08.7678303-03:00",
+  "mode": "serve, bridge desativado, sem comandos de jogo",
+  "pid": 17636,
+  "serverPid": 6320,
+  "measuredProcessIds": [
+    17636,
+    6320
+  ],
+  "port": 18081,
+  "seconds": 10.017,
+  "workingSetMiB": 30.172,
+  "privateMemoryMiB": 16.539,
+  "peakWorkingSetMiB": 30.945,
+  "cpuSeconds": 0.0,
+  "cpuPercentOneCore": 0.0,
+  "cpuPercentMachine": 0.0,
+  "logicalProcessors": 12,
+  "threads": 9.0,
+  "status": {
+    "ok": true,
+    "connected": true,
+    "bridge": false,
+    "mapping": {
+      "j": "a",
+      "k": "b",
+      "u": "x",
+      "i": "y",
+      "w": "up",
+      "s": "down",
+      "a": "left",
+      "d": "right",
+      "q": "lb",
+      "e": "rb",
+      "1": "lt",
+      "2": "rt",
+      "enter": "start",
+      "backspace": "select"
+    },
+    "pressed_buttons": [],
+    "dpad": []
+  }
+}
